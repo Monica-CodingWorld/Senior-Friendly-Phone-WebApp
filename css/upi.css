@@ -1,0 +1,77 @@
+.upi-container {
+    padding: 20px;
+}
+
+.upi-card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+.upi-btn {
+    width: 80%;
+    padding: 15px;
+    margin: 15px auto;
+    background: #0066ff;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.voice-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #ff4f4f;
+    color: white;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.upi-input {
+    width: 80%;
+    padding: 15px;
+    font-size: 34px;
+    border-radius: 12px;
+    border: 2px solid #ccc;
+    margin: 20px 0;
+}
+
+.success {
+    border-left: 8px solid green;
+}
+
+.success-tick {
+    font-size: 70px;
+    color: green;
+}
+
+.pin-error {
+    color: red;
+    font-size: 22px;
+    height: 25px;
+}
+
+.shake {
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}

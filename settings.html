@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title data-i18n="settingsTitle">Settings</title>
+
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/language.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/app.js"></script>
+
+</head>
+
+<body>
+    <div id="brightnessOverlay"></div>
+
+<div class="settings-container">
+
+    <h1 class="title" data-i18n="settingsTitle">Settings</h1>
+
+    <!-- Language -->
+    <div class="setting-box">
+        <label data-i18n="language"></label>
+        <select id="languageSelect" onchange="changeLanguage()">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+        </select>
+    </div>
+
+    <!-- Theme -->
+    <div class="setting-box">
+        <label data-i18n="theme"></label>
+        <select id="themeSelect" onchange="changeTheme()">
+            <option value="light" data-i18n="light"></option>
+            <option value="dark" data-i18n="dark"></option>
+        </select>
+    </div>
+
+    <!-- Font -->
+<!-- <h1 class="settings-heading" data-i18n="fontSize">Font Size</h1> -->
+
+<div class="settings-item">
+    <label for="fontSizeSelect" data-i18n="fontSize">Font Size</label>
+    <select id="fontSizeSelect" onchange="changeFontSize()">
+        <option value="small" data-i18n="small">Small</option>
+        <option value="medium" data-i18n="medium">Medium</option>
+        <option value="large" data-i18n="large">Large</option>
+    </select>
+</div>
+
+
+    <!-- Brightness Slider -->
+    <div class="setting-box">
+        <label data-i18n="brightness"></label>
+        <input type="range" id="brightnessSlider" min="40" max="100" value="100">
+    </div>
+
+    <!-- Toggles -->
+    <div class="setting-box toggle">
+        <label data-i18n="wifi"></label>
+        <input type="checkbox" id="wifiToggle">
+    </div>
+
+    <div class="setting-box toggle">
+        <label data-i18n="bluetooth"></label>
+        <input type="checkbox" id="btToggle">
+    </div>
+
+    <!-- About -->
+    <div class="setting-box" onclick="openAbout()">
+        <label data-i18n="about"></label>
+        <span class="arrow">➡</span>
+    </div>
+
+    <!-- Back -->
+    <button class="backBtn" onclick="goBack()" data-i18n="backBtn">Back</button>
+
+</div>
+
+<!-- Scripts -->
+<script src="js/language.js"></script>
+<script src="js/settings.js"></script>
+
+<script>
+    applyLanguage();
+</script>
+
+</body>
+</html>
+

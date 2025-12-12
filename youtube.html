@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube</title>
+
+    <!-- Global Includes -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/language.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Page Script -->
+    <script src="js/youtube.js"></script>
+
+    <style>
+        .yt-container { text-align: center; padding: var(--spacing); }
+
+        .yt-title {
+            font-size: calc(var(--font-size) * 1.4);
+            font-weight: bold;
+            margin-bottom: var(--spacing);
+        }
+
+        .yt-playlist {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing);
+        }
+
+        .yt-video {
+            background: var(--card-bg);
+            padding: var(--spacing);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+
+        .yt-video img {
+            width: 100%;
+            border-radius: var(--radius);
+        }
+
+        .yt-video p {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: calc(var(--font-size) * 1.05);
+        }
+
+        .video-player {
+            margin-top: var(--spacing);
+        }
+
+        iframe {
+            width: 100%;
+            height: 280px;
+            border-radius: var(--radius);
+        }
+
+        .back-btn {
+            margin-top: var(--spacing);
+            width: 90%;
+            padding: 14px;
+            background: var(--accent);
+            color: white;
+            border-radius: 12px;
+            font-size: calc(var(--font-size) * 0.9);
+        }
+    </style>
+</head>
+
+<body onload="initYouTube()">
+    <div id="brightnessOverlay"></div>
+
+
+    <div class="yt-container">
+
+        <h1 class="yt-title" data-i18n="youtube">YouTube</h1>
+
+        <!-- Playlist -->
+        <div id="ytPlaylist" class="yt-playlist"></div>
+
+        <!-- Player -->
+        <div id="ytPlayerArea" class="video-player" style="display:none;">
+            <iframe id="ytPlayer" src="" allowfullscreen></iframe>
+        </div>
+
+        <button class="back-btn" onclick="goHome()">← Back</button>
+    </div>
+
+</body>
+</html>

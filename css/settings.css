@@ -1,0 +1,145 @@
+body {
+    font-family: Arial;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+
+:root {
+    --bg: #f4f6ff;
+    --text: #000;
+    --card: #fff;
+    --shadow: rgba(0,0,0,0.15);
+}
+
+.dark-theme {
+    --bg: #1c1c1c;
+    --text: #fff;
+    --card: #2d2d2d;
+    --shadow: rgba(255,255,255,0.1);
+}
+
+.settings-container {
+    padding: 20px;
+}
+
+.title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.setting-box {
+    background: var(--card);
+    padding: 18px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px var(--shadow);
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+}
+
+.setting-box select,
+.setting-box input[type="range"] {
+    font-size: 18px;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #bbb;
+}
+
+.toggle input {
+    width: 25px;
+    height: 25px;
+}
+
+.arrow {
+    font-size: 20px;
+}
+
+.backBtn {
+    width: 100%;
+    padding: 18px;
+    font-size: 22px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.backBtn:hover {
+    background: #005fcc;
+}
+
+/* FONT SIZE CONTROL
+.font-small {
+    font-size: 16px !important;
+}
+
+.font-medium {
+    font-size: 22px !important;
+}
+
+.font-large {
+    font-size: 28px !important;
+}
+
+/* Make all text scale */
+/* 
+body, p, span, button, a, h1, h2, h3, input {
+    font-size: inherit;
+} */
+
+/* -------------------------------
+   GLOBAL FONT SIZE SCALE
+--------------------------------*/
+body.font-small {
+    font-size: 14px;
+}
+
+body.font-medium {
+    font-size: 18px;
+}
+
+body.font-large {
+    font-size: 22px;
+}
+
+/* Ensure everything responds to font size */
+.settings-container,
+.settings-container * {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.settings-item {
+    background: var(--card);
+    padding: 18px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px var(--shadow);
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.settings-item label {
+    font-size: var(--global-font-size) !important;
+    font-weight: 400;
+}
+
+.settings-item select {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid #cbd5ff;
+    background: #f8f9ff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+

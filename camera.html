@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/camera.css">
+
+    <script src="js/language.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/camera.js"></script>
+</head>
+
+<body onload="initCameraPage()">
+    <div id="brightnessOverlay"></div>
+
+
+<div class="cam-container">
+
+    <button class="back-btn" onclick="goHome()">← Back</button>
+
+    <h1 class="cam-title">Camera</h1>
+
+    <video id="cameraView" autoplay playsinline muted></video>
+    <canvas id="cameraOutput" style="display:none;"></canvas>
+
+    <div class="cam-controls">
+        <button class="cam-btn" onclick="takePhoto()">📸 Capture Photo</button>
+
+        <button class="cam-btn" id="recordBtn" onclick="startRecording()">⏺ Start Recording</button>
+        <button class="cam-btn stop" id="stopBtn" onclick="stopRecording()" style="display:none;">⏹ Stop</button>
+
+        <a id="downloadLink" class="download-btn" download="photo.png">Download Photo</a>
+        <a id="downloadVideo" class="download-btn" download="video.webm" style="display:none;">Download Video</a>
+    </div>
+
+</div>
+
+</body>
+</html>
+

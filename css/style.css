@@ -1,0 +1,93 @@
+/* style.css - core design tokens and base styles (used by all pages) */
+:root{
+  --font-size: 24px;
+  --icon-size: 120px;
+  --spacing: 20px;
+  --radius: 20px;
+  --page-bg: #e8f0fe;
+  --card-bg: #ffffff;
+  --text-color: #111827;
+  --muted: #6b7280;
+  --accent: #1a73e8;
+  --accent2: #ff5252;
+  --shadow: 0 8px 24px rgba(2,6,23,0.08);
+}
+
+/* dark theme override */
+.dark-theme {
+  --page-bg: #0b1220;
+  --card-bg: #141821;
+  --text-color: #f8fafc;
+  --muted: #9ca3af;
+  --shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+
+/* base reset */
+*{ box-sizing: border-box; }
+html,body{ height:100%; margin:0; padding:0; font-family:"Segoe UI", Arial, sans-serif; background:var(--page-bg); color:var(--text-color); font-size:var(--font-size); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+/* helpers */
+.container{ max-width:1080px; margin:0 auto; padding:calc(var(--spacing) * 1.2); }
+
+/* cards */
+.card { background:var(--card-bg); border-radius:var(--radius); box-shadow:var(--shadow); padding:var(--spacing); }
+
+/* top bar */
+.top-bar{ background:var(--accent); padding: calc(var(--spacing)/2); text-align:right; }
+.top-bar select{ font-size:calc(var(--font-size)*0.8); padding:6px 8px; border-radius:8px; }
+
+/* buttons */
+.btn {
+  display:inline-block;
+  padding:12px 18px;
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,0.12);
+}
+.btn-secondary {
+  background:#6b7280;
+}
+
+.wa-mic-btn {
+    padding: 14px 18px;
+    background: var(--accent);
+    color: white;
+    border-radius: 12px;
+    font-size: calc(var(--font-size) * 1.2);
+    cursor: pointer;
+    border: none;
+    box-shadow: var(--shadow);
+}
+.wa-mic-btn:active {
+    transform: scale(0.95);
+}
+
+#brightnessOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: black;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 999999;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* app-icon */
+.app-icon{ background:var(--card-bg); border-radius:var(--radius); padding:var(--spacing); text-align:center; transition: transform .12s ease; cursor:pointer; }
+.app-icon img{ width:var(--icon-size); height:var(--icon-size); object-fit:contain; }
+.app-icon p{ margin-top:calc(var(--spacing)/2); font-weight:700; font-size:calc(var(--font-size)*1.05); }
+
+/* voice button shared style (pages can duplicate small variations) */
+.voice-button, .voice-btn { position:fixed; bottom:calc(var(--spacing)); right:calc(var(--spacing)); width: calc(var(--icon-size)*0.55); height: calc(var(--icon-size)*0.55); border-radius:50%; background:var(--accent2); color:#fff; display:flex; align-items:center; justify-content:center; font-size:calc(var(--font-size)*0.9); cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,0.18); }
+
+/* responsive */
+@media (max-width:600px) {
+  :root{ --icon-size: 92px; --font-size:18px; --spacing:12px; --radius:12px; }
+}

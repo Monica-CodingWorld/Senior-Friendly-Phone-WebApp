@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UPI Trainer</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/upi.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Load language FIRST -->
+    <script src="js/language.js"></script>
+
+    <!-- Voice engine -->
+    <script src="js/voice.js"></script>
+
+    <!-- Global app settings -->
+    <script src="js/app.js"></script>
+
+    <script>
+        const lang = localStorage.getItem("appLanguage") || "en";
+    </script>
+</head>
+
+<body>
+    <div id="brightnessOverlay"></div>
+
+    <div class="upi-container">
+
+        <!-- Repeat Voice Button -->
+        <div class="voice-btn" onclick="repeatVoice()">🎤</div>
+
+        <!-- Dynamic screen will load here -->
+        <div id="screenArea"></div>
+
+    </div>
+
+    <!-- IMPORTANT: Load UPI logic LAST -->
+    <script src="js/upi.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Friendly Phone</title>
+
+    <!-- GLOBAL CSS + JS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/language.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/app.js"></script>
+</head>
+
+<body>
+    <div id="brightnessOverlay"></div>
+
+    <!-- Language Selection (Top Bar) -->
+    <div class="top-bar">
+        <select id="languageSelect"
+                data-sync-language
+                onchange="setAppLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+        </select>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <div class="container">
+
+        <div class="home-screen" style="
+            display:grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing);
+        ">
+
+            <!-- CALL -->
+            <div class="app-icon"
+                 onclick="openApp('dialer.html', 'call')">
+                <img src="assets/icons/call.png" alt="">
+                <p data-i18n="call"></p>
+            </div>
+
+            <!-- WHATSAPP -->
+            <div class="app-icon"
+                 onclick="openApp('whatsapp.html', 'whatsapp')">
+                <img src="assets/icons/whatsapp.png" alt="">
+                <p data-i18n="whatsapp"></p>
+            </div>
+
+            <!-- YOUTUBE -->
+            <div class="app-icon"
+                 onclick="openApp('youtube.html', 'youtube')">
+                <img src="assets/icons/youtube.png" alt="">
+                <p data-i18n="youtube"></p>
+            </div>
+
+            <!-- CAMERA -->
+            <div class="app-icon"
+                 onclick="openApp('camera.html', 'camera')">
+                <img src="assets/icons/camera.png" alt="">
+                <p data-i18n="camera"></p>
+            </div>
+
+            <!-- SETTINGS -->
+            <div class="app-icon"
+                 onclick="openApp('settings.html', 'settings')">
+                <img src="assets/icons/settings.png" alt="">
+                <p data-i18n="settings"></p>
+            </div>
+
+            <!-- UPI TRAINER -->
+            <div class="app-icon"
+                 onclick="openApp('upi.html', 'upi')">
+                <img src="assets/icons/payment.png" alt="">
+                <p data-i18n="upi"></p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Voice Button -->
+    <div class="voice-btn"
+         id="voiceToggle"
+         onclick="toggleVoice()">
+         🎤
+    </div>
+
+</body>
+</html>

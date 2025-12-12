@@ -1,0 +1,46 @@
+.cam-container {
+    max-width: 550px;
+    margin: auto;
+    padding: 20px;
+}
+
+.cam-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#cameraView {
+    width: 100%;
+    border-radius: 15px;
+    background: black;
+    box-shadow: var(--shadow);
+}
+
+.cam-controls {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.cam-btn {
+    background: var(--accent);
+    color: white;
+    padding: 14px 25px;
+    margin: 8px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.cam-btn.stop {
+    background: #c62828;
+}
+
+.download-btn {
+    display: none;
+    background: #28a745;
+    padding: 14px 25px;
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+}

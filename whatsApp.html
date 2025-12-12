@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>WhatsApp</title>
+
+    <!-- GLOBAL CSS + JS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/language.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- PAGE JS -->
+    <script src="js/whatsapp.js"></script>
+
+    <style>
+        /* Page-specific small adjustments */
+        .wa-container { padding: var(--spacing); text-align: center; }
+        .wa-title { font-size: calc(var(--font-size) * 1.4); margin-bottom: var(--spacing); font-weight: 700; }
+
+        .wa-contact-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing);
+        }
+
+        .wa-contact {
+            background: var(--card-bg);
+            padding: var(--spacing);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform .1s;
+        }
+        .wa-contact:hover { transform: scale(1.04); }
+
+        .wa-contact img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+        }
+
+        .wa-contact p {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Chat window */
+        .wa-chat-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing);
+            font-weight: bold;
+            margin-bottom: var(--spacing);
+        }
+
+        .wa-chat-header img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+        }
+
+        .wa-messages {
+            height: 320px;
+            background: var(--page-bg);
+            border-radius: var(--radius);
+            padding: var(--spacing);
+            overflow-y: auto;
+            margin-bottom: var(--spacing);
+            text-align: left;
+        }
+
+        .msg {
+            background: var(--card-bg);
+            padding: 12px 18px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            max-width: 80%;
+            font-size: calc(var(--font-size) * 0.95);
+        }
+
+        .wa-input-area {
+            display: flex;
+            gap: var(--spacing);
+            justify-content: center;
+        }
+
+        #waMsg {
+            width: 65%;
+            padding: 12px;
+            font-size: var(--font-size);
+            border-radius: 14px;
+        }
+
+        .wa-send-btn {
+            padding: 14px 22px;
+            background: var(--accent2);
+            color: white;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            margin-top: var(--spacing);
+            padding: 14px;
+            width: 90%;
+            background: var(--accent);
+            color: white;
+            border-radius: 12px;
+            font-size: calc(var(--font-size) * 0.9);
+        }
+    </style>
+
+</head>
+
+<body onload="initWhatsApp()">
+    <div id="brightnessOverlay"></div>
+
+
+    <div class="wa-container">
+
+        <h1 class="wa-title">WhatsApp</h1>
+
+        <!-- CONTACT LIST -->
+        <div id="waContactList" class="wa-contact-list"></div>
+
+        <!-- CHAT WINDOW -->
+        <div id="waChatArea" style="display:none;">
+            <div class="wa-chat-header">
+                <img id="waChatImg" src="">
+                <span id="waChatName"></span>
+            </div>
+
+            <div id="waMessages" class="wa-messages"></div>
+
+            <div class="wa-input-area">
+                <input id="waMsg" type="text" placeholder="Type message…">
+                <button class="wa-mic-btn" onclick="startVoiceTyping()">🎤</button>
+                <button class="wa-send-btn" onclick="sendWA()">Send</button>
+            </div>
+
+            <button class="back-btn" onclick="backToWA()">← Back</button>
+        </div>
+
+    </div>
+
+</body>
+</html>

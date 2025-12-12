@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dialer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/language.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dialer.js"></script>
+
+    <style>
+        .dialer-container {
+            max-width: 500px;
+            margin: auto;
+            padding: var(--spacing);
+        }
+
+        .dial-display {
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            font-size: 2rem;
+            background: white;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .dial-pad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .dial-btn {
+            background: var(--accent);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+        }
+
+        .dial-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Special buttons */
+        .dial-btn-zero {
+            grid-column: span 3;
+            border-radius: 40px;
+        }
+
+        .actions {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .call-btn {
+            background: #28a745;
+            padding: 18px 40px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.6rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .quick-contacts {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 15px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-card img {
+            width: 60px;
+        }
+
+        .back-btn {
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: var(--accent);
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body onload="initDialer()">
+    <div id="brightnessOverlay"></div>
+
+<div class="dialer-container">
+    <h1 data-i18n="call">Call</h1>
+
+    <div id="display" class="dial-display"></div>
+
+    <div class="dial-pad">
+        <div class="dial-btn" onclick="pressNum('1')">1</div>
+        <div class="dial-btn" onclick="pressNum('2')">2</div>
+        <div class="dial-btn" onclick="pressNum('3')">3</div>
+        <div class="dial-btn" onclick="pressNum('4')">4</div>
+        <div class="dial-btn" onclick="pressNum('5')">5</div>
+        <div class="dial-btn" onclick="pressNum('6')">6</div>
+        <div class="dial-btn" onclick="pressNum('7')">7</div>
+        <div class="dial-btn" onclick="pressNum('8')">8</div>
+        <div class="dial-btn" onclick="pressNum('9')">9</div>
+
+        <div class="dial-btn dial-btn-zero" onclick="pressNum('0')">0</div>
+    </div>
+
+    <div class="actions">
+        <button class="call-btn" onclick="makeCall()">📞 Call</button>
+    </div>
+
+    <h2 class="quick-contacts">Quick Contacts</h2>
+
+    <div class="contact-card" onclick="quickCall('Spouse','9876543210')">
+        <img src="assets/icons/call.png">
+        <div>
+            <b>Spouse</b><br>
+            9876543210
+        </div>
+    </div>
+
+    <div class="contact-card" onclick="quickCall('Doctor','9998887777')">
+        <img src="assets/icons/call.png">
+        <div>
+            <b>Doctor</b><br>
+            9998887777
+        </div>
+    </div>
+
+    <div class="back-btn" onclick="goHome()">← Back</div>
+
+</div>
+
+</body>
+</html>
+
