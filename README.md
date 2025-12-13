@@ -115,6 +115,7 @@ This project aims to *restore their confidence* in using smartphones.
 SeniorFriendlyPhone/
 │
 ├── index.html
+├── dialer.html
 ├── contacts.html
 ├── whatsApp.html
 ├── youtube.html
@@ -124,27 +125,45 @@ SeniorFriendlyPhone/
 ├── scan.html
 │
 ├── css/
-│ ├── style.css
-│ ├── settings.css
-│ ├── upi.css
-│ ├── scan.css
-│ └── …
+│   ├── style.css
+│   ├── settings.css
+│   ├── upi.css
+│   ├── scan.css
 │
 ├── js/
-│ ├── app.js
-│ ├── voice.js
-│ ├── language.js
-│ ├── settings.js
-│ ├── upi.js
-│ ├── scan.js
-│ ├── whatsapp.js
-│ └── youtube.js
+│   ├── app.js
+│   ├── voice.js
+│   ├── language.js
+│   ├── settings.js
+│   ├── upi.js
+│   ├── scan.js
+│   ├── whatsApp.js
+│   ├── youtube.js
 │
-└── assets/
-├── icons/
-├── contact.png
-├── dp/
-└── thumbnails/
+├── assets/
+│   ├── icons/
+│   │   ├── call.png
+│   │   ├── whatsapp.png
+│   │   ├── youtube.png
+│   │   ├── camera.png
+│   │   ├── settings.png
+│   │   └── upi.png
+│   │
+│   ├── dp/
+│   │   ├── friends.png
+│   │   ├── mom.png
+│   │   ├── daughter/son.png
+│   │   └── spouse.png
+│   │
+│   ├── thumbnails/
+│   │   ├── LagJaGale.png
+│   │   ├── PalPal.png
+│   │   └── ChuraLiyaHai.png
+│   │
+│   ├── contact.png
+│
+└── README.md
+
 
 ---
 
